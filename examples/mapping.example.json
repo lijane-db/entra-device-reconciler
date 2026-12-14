@@ -1,0 +1,29 @@
+{
+  "entra": {
+    "objectId": "id",
+    "name": "displayName",
+    "deviceId": "deviceId",
+    "lastActivity": "approximateLastSignInDateTime",
+    "enabled": "accountEnabled",
+    "sid": "onPremisesSecurityIdentifier",
+    "os": "operatingSystem",
+    "joinType": "trustType"
+  },
+  "intune": {
+    "objectId": "id",
+    "name": "deviceName",
+    "deviceId": "azureADDeviceId",
+    "lastActivity": "lastSyncDateTime",
+    "serial": "serialNumber",
+    "os": "operatingSystem",
+    "compliance": "complianceState"
+  },
+  "ad": {
+    "objectId": "ObjectGUID",
+    "name": "Name",
+    "sid": "SID",
+    "lastActivity": "LastLogonUtc",
+    "enabled": "Enabled",
+    "os": "OperatingSystem"
+  }
+}

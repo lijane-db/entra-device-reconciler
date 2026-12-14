@@ -1,0 +1,15 @@
+{
+  "name": "entra-device-reconciler",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Offline CSV reconciliation for Entra, Intune and AD device identities",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/*.test.js",
+    "demo": "node cli.js --entra examples/entra.csv --intune examples/intune.csv --ad examples/ad.csv --reference 2026-12-14 --out results-demo"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

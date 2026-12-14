@@ -1,0 +1,946 @@
+{
+  "schemaVersion": "1.0.0",
+  "toolVersion": "1.0.1",
+  "reference": "2026-12-14T00:00:00.000Z",
+  "options": {
+    "recentDays": 30,
+    "staleDays": 90,
+    "syncDays": 30
+  },
+  "sources": {
+    "entra": {
+      "fileName": "demo-entra.csv",
+      "count": 10,
+      "mapping": {
+        "objectId": "id",
+        "name": "displayName",
+        "deviceId": "deviceId",
+        "lastActivity": "approximateLastSignInDateTime",
+        "enabled": "accountEnabled",
+        "sid": "onPremisesSecurityIdentifier",
+        "os": "operatingSystem",
+        "joinType": "trustType"
+      },
+      "missingFields": [],
+      "issues": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000008",
+          "row": 8,
+          "field": "lastActivity",
+          "code": "INVALID_VALUE",
+          "message": "lastActivity is invalid or a sentinel value; not used."
+        }
+      ]
+    },
+    "intune": {
+      "fileName": "demo-intune.csv",
+      "count": 8,
+      "mapping": {
+        "objectId": "id",
+        "name": "deviceName",
+        "deviceId": "azureADDeviceId",
+        "lastActivity": "lastSyncDateTime",
+        "serial": "serialNumber",
+        "os": "operatingSystem",
+        "compliance": "complianceState"
+      },
+      "missingFields": [],
+      "issues": []
+    },
+    "ad": {
+      "fileName": "demo-ad.csv",
+      "count": 3,
+      "mapping": {
+        "objectId": "ObjectGUID",
+        "name": "Name",
+        "sid": "SID",
+        "lastActivity": "LastLogonUtc",
+        "enabled": "Enabled",
+        "os": "OperatingSystem"
+      },
+      "missingFields": [],
+      "issues": []
+    }
+  },
+  "summary": {
+    "objects": 21,
+    "matched": 7,
+    "ambiguous": 6,
+    "review": 10,
+    "stale": 4,
+    "unknownActivity": 2,
+    "activityGaps": 4
+  },
+  "records": [
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000009",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000009",
+      "row": 9,
+      "name": "CLONE-A",
+      "deviceId": "00000000-0000-4000-8000-000000000109",
+      "sid": null,
+      "serial": "",
+      "lastActivity": "2026-12-12T10:00:00.000Z",
+      "activityRaw": "2026-12-12T10:00:00Z",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "AzureAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000009",
+          "code": "MULTIPLE_ENTRA",
+          "severity": "high",
+          "message": "2 entra objects share this identifier."
+        }
+      ],
+      "links": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000209",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000109"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 1,
+      "matchStatus": "AMBIGUOUS",
+      "linkCount": 1,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000209",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000209",
+      "row": 8,
+      "name": "CLONE-A",
+      "deviceId": "00000000-0000-4000-8000-000000000109",
+      "sid": null,
+      "serial": "DEMO-SN-009",
+      "lastActivity": "2026-12-13T10:00:00.000Z",
+      "activityRaw": "2026-12-13T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "compliant",
+      "findings": [
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000209",
+          "code": "MULTIPLE_ENTRA",
+          "severity": "high",
+          "message": "2 entra objects match this identifier."
+        },
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000209",
+          "code": "NAME_MISMATCH",
+          "severity": "review",
+          "message": "Name differs from CLONE-B; the link is based on deviceId."
+        }
+      ],
+      "links": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000009",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000109"
+        },
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000010",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000109"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 0,
+      "matchStatus": "AMBIGUOUS",
+      "linkCount": 2,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000010",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000010",
+      "row": 10,
+      "name": "CLONE-B",
+      "deviceId": "00000000-0000-4000-8000-000000000109",
+      "sid": null,
+      "serial": "",
+      "lastActivity": "2026-12-12T10:00:00.000Z",
+      "activityRaw": "2026-12-12T10:00:00Z",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "AzureAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000010",
+          "code": "MULTIPLE_ENTRA",
+          "severity": "high",
+          "message": "2 entra objects share this identifier."
+        },
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000010",
+          "code": "NAME_MISMATCH",
+          "severity": "review",
+          "message": "Name differs from CLONE-A; the link is based on deviceId."
+        }
+      ],
+      "links": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000209",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000109"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 1,
+      "matchStatus": "AMBIGUOUS",
+      "linkCount": 1,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000005",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000005",
+      "row": 5,
+      "name": "LYO-LT-008",
+      "deviceId": "00000000-0000-4000-8000-000000000105",
+      "sid": null,
+      "serial": "",
+      "lastActivity": "2026-12-09T10:00:00.000Z",
+      "activityRaw": "2026-12-09T10:00:00Z",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "AzureAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000005",
+          "code": "ACTIVITY_GAP",
+          "severity": "high",
+          "message": "Entra activity within 30 days; Intune sync older than 30 days. Check timestamps and enrollment; this does not prove a loss of management."
+        },
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000005",
+          "code": "MULTIPLE_INTUNE",
+          "severity": "high",
+          "message": "2 intune objects match this identifier."
+        }
+      ],
+      "links": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000205",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000105"
+        },
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000206",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000105"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 4,
+      "matchStatus": "AMBIGUOUS",
+      "linkCount": 2,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000205",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000205",
+      "row": 4,
+      "name": "LYO-LT-008",
+      "deviceId": "00000000-0000-4000-8000-000000000105",
+      "sid": null,
+      "serial": "DEMO-SN-008",
+      "lastActivity": "2026-10-01T10:00:00.000Z",
+      "activityRaw": "2026-10-01T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "notCompliant",
+      "findings": [
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000205",
+          "code": "ACTIVITY_GAP",
+          "severity": "high",
+          "message": "Entra activity within 30 days; Intune sync older than 30 days. Check timestamps and enrollment; this does not prove a loss of management."
+        },
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000205",
+          "code": "MULTIPLE_INTUNE",
+          "severity": "high",
+          "message": "2 intune objects share this identifier."
+        },
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000205",
+          "code": "DUPLICATE_NAME",
+          "severity": "review",
+          "message": "Multiple objects in one source share this name. This does not confirm a duplicate physical device."
+        },
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000205",
+          "code": "SERIAL_REUSED",
+          "severity": "review",
+          "message": "Shared serial number; possible re-enrollment or a non-unique manufacturer value."
+        }
+      ],
+      "links": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000005",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000105"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "AGING",
+      "ageDays": 73,
+      "matchStatus": "AMBIGUOUS",
+      "linkCount": 1,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000206",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000206",
+      "row": 5,
+      "name": "LYO-LT-008",
+      "deviceId": "00000000-0000-4000-8000-000000000105",
+      "sid": null,
+      "serial": "DEMO-SN-008",
+      "lastActivity": "2026-12-13T10:00:00.000Z",
+      "activityRaw": "2026-12-13T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "compliant",
+      "findings": [
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000206",
+          "code": "MULTIPLE_INTUNE",
+          "severity": "high",
+          "message": "2 intune objects share this identifier."
+        },
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000206",
+          "code": "DUPLICATE_NAME",
+          "severity": "review",
+          "message": "Multiple objects in one source share this name. This does not confirm a duplicate physical device."
+        },
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000206",
+          "code": "SERIAL_REUSED",
+          "severity": "review",
+          "message": "Shared serial number; possible re-enrollment or a non-unique manufacturer value."
+        }
+      ],
+      "links": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000005",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000105"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 0,
+      "matchStatus": "AMBIGUOUS",
+      "linkCount": 1,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000002",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000002",
+      "row": 2,
+      "name": "PAR-LT-002",
+      "deviceId": "00000000-0000-4000-8000-000000000102",
+      "sid": null,
+      "serial": "",
+      "lastActivity": "2026-12-10T10:00:00.000Z",
+      "activityRaw": "2026-12-10T10:00:00Z",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "AzureAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000002",
+          "code": "ACTIVITY_GAP",
+          "severity": "high",
+          "message": "Entra activity within 30 days; Intune sync older than 30 days. Check timestamps and enrollment; this does not prove a loss of management."
+        }
+      ],
+      "links": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000202",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000102"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 3,
+      "matchStatus": "MATCHED",
+      "linkCount": 1,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000202",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000202",
+      "row": 2,
+      "name": "PAR-LT-002",
+      "deviceId": "00000000-0000-4000-8000-000000000102",
+      "sid": null,
+      "serial": "DEMO-SN-002",
+      "lastActivity": "2026-08-01T10:00:00.000Z",
+      "activityRaw": "2026-08-01T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "compliant",
+      "findings": [
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000202",
+          "code": "ACTIVITY_GAP",
+          "severity": "high",
+          "message": "Entra activity within 30 days; Intune sync older than 30 days. Check timestamps and enrollment; this does not prove a loss of management."
+        }
+      ],
+      "links": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000002",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000102"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "STALE",
+      "ageDays": 134,
+      "matchStatus": "MATCHED",
+      "linkCount": 1,
+      "candidateCount": 0,
+      "priority": "high"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000003",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000003",
+      "row": 3,
+      "name": "PAR-LT-003",
+      "deviceId": "00000000-0000-4000-8000-000000000103",
+      "sid": null,
+      "serial": "",
+      "lastActivity": "2026-04-02T10:00:00.000Z",
+      "activityRaw": "2026-04-02T10:00:00Z",
+      "enabled": false,
+      "os": "Windows",
+      "joinType": "AzureAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000003",
+          "code": "DUPLICATE_NAME",
+          "severity": "review",
+          "message": "Multiple objects in one source share this name. This does not confirm a duplicate physical device."
+        },
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000003",
+          "code": "DISABLED",
+          "severity": "info",
+          "message": "Object is disabled according to the source export."
+        },
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000003",
+          "code": "LINK_NOT_FOUND",
+          "severity": "info",
+          "message": "No counterpart with this identifier in the supplied exports."
+        }
+      ],
+      "links": [],
+      "candidates": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000204",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        },
+        {
+          "key": "ad:00000000-0000-4000-8000-000000000302",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        }
+      ],
+      "activityStatus": "STALE",
+      "ageDays": 255,
+      "matchStatus": "NAME_ONLY",
+      "linkCount": 0,
+      "candidateCount": 2,
+      "priority": "review"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000004",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000004",
+      "row": 4,
+      "name": "PAR-LT-003",
+      "deviceId": "00000000-0000-4000-8000-000000000104",
+      "sid": null,
+      "serial": "",
+      "lastActivity": "2026-12-11T10:00:00.000Z",
+      "activityRaw": "2026-12-11T10:00:00Z",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "AzureAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000004",
+          "code": "DUPLICATE_NAME",
+          "severity": "review",
+          "message": "Multiple objects in one source share this name. This does not confirm a duplicate physical device."
+        }
+      ],
+      "links": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000204",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000104"
+        }
+      ],
+      "candidates": [
+        {
+          "key": "ad:00000000-0000-4000-8000-000000000302",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        }
+      ],
+      "activityStatus": "RECENT",
+      "ageDays": 2,
+      "matchStatus": "MATCHED",
+      "linkCount": 1,
+      "candidateCount": 1,
+      "priority": "review"
+    },
+    {
+      "key": "ad:00000000-0000-4000-8000-000000000303",
+      "source": "ad",
+      "objectId": "00000000-0000-4000-8000-000000000303",
+      "row": 3,
+      "name": "AD-ONLY-001",
+      "deviceId": null,
+      "sid": "S-1-5-21-100-200-300-1099",
+      "serial": "",
+      "lastActivity": "2026-03-01T10:00:00.000Z",
+      "activityRaw": "2026-03-01T10:00:00Z",
+      "enabled": false,
+      "os": "Windows 10",
+      "joinType": "",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "ad:00000000-0000-4000-8000-000000000303",
+          "code": "DISABLED",
+          "severity": "info",
+          "message": "Object is disabled according to the source export."
+        }
+      ],
+      "links": [],
+      "candidates": [],
+      "activityStatus": "STALE",
+      "ageDays": 287,
+      "matchStatus": "UNLINKED",
+      "candidateCount": 0,
+      "linkCount": 0,
+      "priority": "info"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000006",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000006",
+      "row": 6,
+      "name": "LAB-UNKNOWN",
+      "deviceId": "00000000-0000-4000-8000-000000000106",
+      "sid": null,
+      "serial": "",
+      "lastActivity": null,
+      "activityRaw": "",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "Workplace",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000006",
+          "code": "LINK_NOT_FOUND",
+          "severity": "info",
+          "message": "No counterpart with this identifier in the supplied exports."
+        }
+      ],
+      "links": [],
+      "candidates": [],
+      "activityStatus": "UNKNOWN",
+      "ageDays": null,
+      "matchStatus": "UNLINKED",
+      "linkCount": 0,
+      "candidateCount": 0,
+      "priority": "info"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000207",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000207",
+      "row": 6,
+      "name": "MAR-LT-020",
+      "deviceId": "00000000-0000-4000-8000-000000000120",
+      "sid": null,
+      "serial": "DEMO-SN-020",
+      "lastActivity": "2026-12-12T10:00:00.000Z",
+      "activityRaw": "2026-12-12T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "compliant",
+      "findings": [
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000207",
+          "code": "LINK_NOT_FOUND",
+          "severity": "info",
+          "message": "No counterpart with this identifier in the supplied exports."
+        }
+      ],
+      "links": [],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 1,
+      "matchStatus": "UNLINKED",
+      "linkCount": 0,
+      "candidateCount": 0,
+      "priority": "info"
+    },
+    {
+      "key": "ad:00000000-0000-4000-8000-000000000301",
+      "source": "ad",
+      "objectId": "00000000-0000-4000-8000-000000000301",
+      "row": 1,
+      "name": "PAR-LT-001",
+      "deviceId": null,
+      "sid": "S-1-5-21-100-200-300-1001",
+      "serial": "",
+      "lastActivity": "2026-12-12T10:00:00.000Z",
+      "activityRaw": "2026-12-12T10:00:00Z",
+      "enabled": true,
+      "os": "Windows 11",
+      "joinType": "",
+      "compliance": "",
+      "findings": [],
+      "links": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000001",
+          "method": "SID",
+          "evidence": "S-1-5-21-100-200-300-1001"
+        }
+      ],
+      "candidates": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000201",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-001"
+        }
+      ],
+      "activityStatus": "RECENT",
+      "ageDays": 1,
+      "matchStatus": "MATCHED",
+      "candidateCount": 1,
+      "linkCount": 1,
+      "priority": "info"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000001",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000001",
+      "row": 1,
+      "name": "PAR-LT-001",
+      "deviceId": "00000000-0000-4000-8000-000000000101",
+      "sid": "S-1-5-21-100-200-300-1001",
+      "serial": "",
+      "lastActivity": "2026-12-12T10:00:00.000Z",
+      "activityRaw": "2026-12-12T10:00:00Z",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "ServerAd",
+      "compliance": "",
+      "findings": [],
+      "links": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000201",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000101"
+        },
+        {
+          "key": "ad:00000000-0000-4000-8000-000000000301",
+          "method": "SID",
+          "evidence": "S-1-5-21-100-200-300-1001"
+        }
+      ],
+      "candidates": [],
+      "activityStatus": "RECENT",
+      "ageDays": 1,
+      "matchStatus": "MATCHED",
+      "linkCount": 2,
+      "candidateCount": 0,
+      "priority": "info"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000201",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000201",
+      "row": 1,
+      "name": "PAR-LT-001",
+      "deviceId": "00000000-0000-4000-8000-000000000101",
+      "sid": null,
+      "serial": "DEMO-SN-001",
+      "lastActivity": "2026-12-13T10:00:00.000Z",
+      "activityRaw": "2026-12-13T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "compliant",
+      "findings": [],
+      "links": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000001",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000101"
+        }
+      ],
+      "candidates": [
+        {
+          "key": "ad:00000000-0000-4000-8000-000000000301",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-001"
+        }
+      ],
+      "activityStatus": "RECENT",
+      "ageDays": 0,
+      "matchStatus": "MATCHED",
+      "linkCount": 1,
+      "candidateCount": 1,
+      "priority": "info"
+    },
+    {
+      "key": "ad:00000000-0000-4000-8000-000000000302",
+      "source": "ad",
+      "objectId": "00000000-0000-4000-8000-000000000302",
+      "row": 2,
+      "name": "PAR-LT-003",
+      "deviceId": null,
+      "sid": "S-1-5-21-100-200-300-1003",
+      "serial": "",
+      "lastActivity": "2026-12-10T10:00:00.000Z",
+      "activityRaw": "2026-12-10T10:00:00Z",
+      "enabled": true,
+      "os": "Windows 11",
+      "joinType": "",
+      "compliance": "",
+      "findings": [],
+      "links": [],
+      "candidates": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000003",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        },
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000004",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        },
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000204",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        }
+      ],
+      "activityStatus": "RECENT",
+      "ageDays": 3,
+      "matchStatus": "NAME_ONLY",
+      "candidateCount": 3,
+      "linkCount": 0,
+      "priority": "info"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000204",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000204",
+      "row": 3,
+      "name": "PAR-LT-003",
+      "deviceId": "00000000-0000-4000-8000-000000000104",
+      "sid": null,
+      "serial": "DEMO-SN-003",
+      "lastActivity": "2026-12-12T10:00:00.000Z",
+      "activityRaw": "2026-12-12T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "compliant",
+      "findings": [],
+      "links": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000004",
+          "method": "DEVICE_ID",
+          "evidence": "00000000-0000-4000-8000-000000000104"
+        }
+      ],
+      "candidates": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000003",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        },
+        {
+          "key": "ad:00000000-0000-4000-8000-000000000302",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-003"
+        }
+      ],
+      "activityStatus": "RECENT",
+      "ageDays": 1,
+      "matchStatus": "MATCHED",
+      "linkCount": 1,
+      "candidateCount": 2,
+      "priority": "info"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000007",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000007",
+      "row": 7,
+      "name": "PAR-LT-OLD",
+      "deviceId": "00000000-0000-4000-8000-000000000107",
+      "sid": null,
+      "serial": "",
+      "lastActivity": "2026-05-01T10:00:00.000Z",
+      "activityRaw": "2026-05-01T10:00:00Z",
+      "enabled": false,
+      "os": "Windows",
+      "joinType": "ServerAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000007",
+          "code": "DISABLED",
+          "severity": "info",
+          "message": "Object is disabled according to the source export."
+        },
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000007",
+          "code": "LINK_NOT_FOUND",
+          "severity": "info",
+          "message": "No counterpart with this identifier in the supplied exports."
+        }
+      ],
+      "links": [],
+      "candidates": [
+        {
+          "key": "intune:00000000-0000-4000-8000-000000000208",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-OLD"
+        }
+      ],
+      "activityStatus": "STALE",
+      "ageDays": 226,
+      "matchStatus": "NAME_ONLY",
+      "linkCount": 0,
+      "candidateCount": 1,
+      "priority": "info"
+    },
+    {
+      "key": "intune:00000000-0000-4000-8000-000000000208",
+      "source": "intune",
+      "objectId": "00000000-0000-4000-8000-000000000208",
+      "row": 7,
+      "name": "PAR-LT-OLD",
+      "deviceId": "00000000-0000-4000-8000-000000000121",
+      "sid": null,
+      "serial": "DEMO-SN-021",
+      "lastActivity": "2026-12-13T10:00:00.000Z",
+      "activityRaw": "2026-12-13T10:00:00Z",
+      "enabled": null,
+      "os": "Windows",
+      "joinType": "",
+      "compliance": "compliant",
+      "findings": [
+        {
+          "recordKey": "intune:00000000-0000-4000-8000-000000000208",
+          "code": "LINK_NOT_FOUND",
+          "severity": "info",
+          "message": "No counterpart with this identifier in the supplied exports."
+        }
+      ],
+      "links": [],
+      "candidates": [
+        {
+          "key": "entra:00000000-0000-4000-8000-000000000007",
+          "method": "NAME_ONLY",
+          "evidence": "PAR-LT-OLD"
+        }
+      ],
+      "activityStatus": "RECENT",
+      "ageDays": 0,
+      "matchStatus": "NAME_ONLY",
+      "linkCount": 0,
+      "candidateCount": 1,
+      "priority": "info"
+    },
+    {
+      "key": "entra:00000000-0000-4000-8000-000000000008",
+      "source": "entra",
+      "objectId": "00000000-0000-4000-8000-000000000008",
+      "row": 8,
+      "name": "TEST-DATE",
+      "deviceId": "00000000-0000-4000-8000-000000000108",
+      "sid": null,
+      "serial": "",
+      "lastActivity": null,
+      "activityRaw": "14/12/2026",
+      "enabled": true,
+      "os": "Windows",
+      "joinType": "AzureAd",
+      "compliance": "",
+      "findings": [
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000008",
+          "code": "DATA_QUALITY",
+          "severity": "info",
+          "message": "lastActivity is invalid or a sentinel value; not used."
+        },
+        {
+          "recordKey": "entra:00000000-0000-4000-8000-000000000008",
+          "code": "LINK_NOT_FOUND",
+          "severity": "info",
+          "message": "No counterpart with this identifier in the supplied exports."
+        }
+      ],
+      "links": [],
+      "candidates": [],
+      "activityStatus": "UNKNOWN",
+      "ageDays": null,
+      "matchStatus": "UNLINKED",
+      "linkCount": 0,
+      "candidateCount": 0,
+      "priority": "info"
+    }
+  ]
+}

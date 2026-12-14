@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const root=__dirname,read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const demo=Object.fromEntries(['entra','intune','ad'].map(s=>[s,read(`examples/${s}.csv`)]));
+let html=read('src/index.html');
+const sources={'/*STYLE*/':read('src/style.css'),'/*CORE*/':read('src/core.js'),'/*DEMO*/':'window.EDR_DEMO = '+JSON.stringify(demo).replace(/</g,'\\u003c')+';','/*APP*/':read('src/app.js')};
+for(const [token,value]of Object.entries(sources))html=html.replace(token,()=>value);
+html=html.replaceAll('/*LOGO_DATA*/','data:image/png;base64,'+fs.readFileSync(path.join(root,'assets','lijane-consulting-logo.png')).toString('base64'));
+fs.mkdirSync(path.join(root,'dist'),{recursive:true});fs.writeFileSync(path.join(root,'dist','Entra_Device_Reconciler.html'),html);
+console.log('Built dist/Entra_Device_Reconciler.html');

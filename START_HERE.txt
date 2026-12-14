@@ -1,0 +1,16 @@
+ENTRA DEVICE RECONCILER — VERSION 1.0.1
+
+Open dist/Entra_Device_Reconciler.html in a recent browser.
+Click Load demo to try the synthetic inventories.
+No installation, server or tenant connection is needed.
+
+README.md              Usage and development instructions
+src/                   Editable application sources
+assets/                Original Lijane Consulting logo
+examples/              Synthetic CSV inventories
+docs/EXPORTS.md        Read-only export examples
+docs/PUBLISHING.md     GitHub publishing checklist
+docs/VALIDATION.md     Actual verification scope
+tests/                Engine/CLI/build and optional browser tests
+
+The optional CLI/build/test commands require Node.js 20+.

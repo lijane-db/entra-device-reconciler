@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+results*/
+edr-results/
+private-data/
+local-inventories/
+playwright-report/
+test-results/
+*.log
